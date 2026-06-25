@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ✅ Meta Tags -->
+    <title>As You Wish | Premium Homestyle Restaurant in Howrah</title>
+    <meta name="description" content="Food made with love. Dine-in, delivery and drive-through restaurant in Howrah.">
+    
+    <!-- ✅ Favicon -->
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3170/3170733.png" type="image/png">
+    
+    <!-- ✅ Open Graph Tags -->
+    <meta property="og:title" content="As You Wish">
+    <meta property="og:description" content="Food Made With Love">
+    <meta property="og:image" content="cover-image.jpg">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0E1438',
+                        gold: '#D4AF37',
+                        ivory: '#F8F4EC',
+                        charcoal: '#222222',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -10px rgba(14, 20, 56, 0.15)',
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Effects -->
+    <style>
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass {
+            background: rgba(248, 244, 236, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(14, 20, 56, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Interactive Menu Styles */
+        .glass-panel {
+            background: rgba(248, 244, 236, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        
+        /* Fine Dining Menu Row Hover Effect */
+        .menu-item-row {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform;
+        }
+        .menu-item-row:hover {
+            transform: translateX(8px);
+        }
+        
+        /* Elegant Dotted Leader for Prices */
+        .dotted-leader {
+            border-bottom: 2px dotted rgba(212, 175, 55, 0.2);
+            position: relative;
+            top: -6px;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal { animation: fadeSlideUp 0.5s ease-out forwards; }
+        
+        .filter-btn.active {
+            background-color: #D4AF37;
+            color: #0E1438;
+            border-color: #D4AF37;
+        }
+
+        .hover-float {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            will-change: transform;
+        }
+        .hover-float:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(14, 20, 56, 0.15);
+        }
+
+        .bg-parallax {
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .no-scrollbar::-webkit-scrollbar, .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar, .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased overflow-x-hidden relative">
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+            <div class="text-2xl font-serif font-bold text-gold flex flex-col leading-none">
+                <span>As You Wish</span>
+                <span class="text-sm font-sans tracking-widest text-ivory/80 mt-1">আস ইউ উইশ</span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center text-sm uppercase tracking-widest font-semibold text-ivory">
+                <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+                <a href="#about" class="hover:text-gold transition-colors">About Us</a>
+                <a href="#visit" class="hover:text-gold transition-colors">Visit Us</a>
+            </div>
+            <div class="hidden md:flex">
+                <a href="#menu" class="px-6 py-2 border border-gold text-gold hover:bg-gold hover:text-midnight transition-all duration-300 rounded-full text-sm font-bold tracking-wide">
+                    Explore Menu
+                </a>
+            </div>
+            <button class="md:hidden text-gold text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="relative min-h-screen flex items-center bg-midnight overflow-hidden bg-parallax" style="background-image: linear-gradient(rgba(14,20,56,0.85), rgba(14,20,56,0.95)), url('https://images.unsplash.com/photo-1544025162-811114bd4b5a?auto=format&fit=crop&w=1920&q=80');">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full z-10 pt-24 pb-12">
+            <div class="max-w-3xl fade-up">
+                <h1 class="text-5xl md:text-7xl font-serif font-bold text-ivory leading-tight mb-6">
+                    Food Made With Love, <br><span class="text-gold italic">Just As You Wish</span>
+                </h1>
+                <p class="text-lg md:text-xl text-ivory/80 mb-10 font-light leading-relaxed max-w-2xl">
+                    Experience handcrafted meals, comforting flavors, and personalized hospitality from one of Howrah's most loved home-style kitchens.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-16">
+                    <a href="#menu" class="px-8 py-4 bg-gold text-midnight font-bold tracking-wider uppercase rounded-full hover:shadow-gold-glow hover:-translate-y-1 transition-all duration-300">
+                        Explore Menu
+                    </a>
+                    <a href="tel:+919903016024" class="px-8 py-4 border border-ivory/30 text-ivory font-bold tracking-wider uppercase rounded-full hover:bg-ivory/10 transition-all duration-300 flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-gold"></i> Call Now
+                    </a>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-6 text-sm text-ivory/70 border-t border-ivory/10 pt-8">
+                    <div class="flex items-center gap-2">
+                        <span class="text-gold"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span class="font-bold text-ivory">4.9</span> (68+ Reviews)
+                    </div>
+                    <div class="w-1 h-1 rounded-full bg-gold hidden md:block"></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-female text-gold"></i> Women-Owned Kitchen</div>
+                    <div class="w-1 h-1 rounded-full bg-gold hidden md:block"></div>
+                    <div class="flex items-center gap-2"><i class="fas fa-rainbow text-gold"></i> LGBTQ+ Friendly</div>
+                </div>
+                <div class="mt-4 text-sm text-gold tracking-widest uppercase">
+                    Dine-In • Delivery • Drive-Through
+                </div>
+            </div>
+        </div>
+        <div class="absolute right-[-10%] top-[20%] opacity-20 w-96 h-96 rounded-full bg-gold blur-3xl mix-blend-screen animate-pulse" style="will-change: opacity, transform;"></div>
+    </header>
+
+    <!-- WHY CUSTOMERS LOVE US -->
+    <section class="py-24 bg-ivory border-b border-black/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-sm font-bold tracking-widest text-gold uppercase mb-2">Our Promise</h2>
+                <h3 class="text-4xl font-serif text-midnight">Why Customers Love Us</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-black/5 hover-float fade-up">
+                    <div class="w-12 h-12 rounded-full bg-midnight/5 flex items-center justify-center text-gold mb-6 text-xl"><i class="fas fa-heart"></i></div>
+                    <h4 class="text-xl font-serif text-midnight mb-3">Food Made With Love</h4>
+                    <p class="text-charcoal/70 text-sm leading-relaxed">Every meal is prepared with care, attention, and passion.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-black/5 hover-float fade-up" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-full bg-midnight/5 flex items-center justify-center text-gold mb-6 text-xl"><i class="fas fa-sliders-h"></i></div>
+                    <h4 class="text-xl font-serif text-midnight mb-3">Customized To Taste</h4>
+                    <p class="text-charcoal/70 text-sm leading-relaxed">Special requests are welcomed whenever possible to suit your palate.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-black/5 hover-float fade-up" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-full bg-midnight/5 flex items-center justify-center text-gold mb-6 text-xl"><i class="fas fa-utensils"></i></div>
+                    <h4 class="text-xl font-serif text-midnight mb-3">Generous Portions</h4>
+                    <p class="text-charcoal/70 text-sm leading-relaxed">Quality and quantity that our customers truly appreciate.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-black/5 hover-float fade-up" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-full bg-midnight/5 flex items-center justify-center text-gold mb-6 text-xl"><i class="fas fa-award"></i></div>
+                    <h4 class="text-xl font-serif text-midnight mb-3">Consistent Excellence</h4>
+                    <p class="text-charcoal/70 text-sm leading-relaxed">Loved and trusted by returning customers for years.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM INTERACTIVE MENU SECTION -->
+    <section id="menu" class="py-24 bg-[#0a0f2b] border-y border-gold/10 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col">
+            
+            <!-- Header & Search -->
+            <div class="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mb-12 fade-up w-full px-2">
+                <div>
+                    <h2 class="text-sm font-bold tracking-widest text-gold uppercase mb-2">Fine Dining Experience</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-ivory">Our Menu</h3>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gold/50"></i>
+                    <input type="text" id="searchInput" placeholder="Search for dishes, ingredients..." 
+                        class="w-full bg-ivory/5 border border-gold/20 text-ivory rounded-full py-3 pl-12 pr-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all placeholder-ivory/30">
+                </div>
+            </div>
+
+            <!-- Content Layout -->
+            <div class="flex flex-col lg:flex-row gap-12 w-full">
+                
+                <aside class="w-full lg:w-64 flex-shrink-0 z-30 lg:sticky lg:top-28 h-fit">
+                    <div class="glass-panel rounded-2xl p-6">
+                        <h3 class="text-xs font-bold tracking-[0.2em] text-gold uppercase mb-6 hidden lg:block">Categories</h3>
+                        
+                        <!-- Filters -->
+                        <div class="flex gap-3 mb-6 lg:mb-8 pb-6 border-b border-gold/10 overflow-x-auto hide-scrollbar">
+                            <button id="filter-veg" class="filter-btn active flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/30 text-green-400 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </button>
+                            
+                        </div>
+
+                        <!-- Category Links -->
+                        <nav id="categoryNav" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible hide-scrollbar snap-x">
+                            <!-- Populated by JS -->
+                        </nav>
+                    </div>
+                </aside>
+
+                <div class="flex-grow min-w-0">
+                    <div id="noticeArea" class="hidden mb-8 glass-panel p-6 rounded-xl border-l-4 border-l-gold text-ivory/80 text-sm leading-relaxed"></div>
+                    <div id="menuContainer" class="space-y-16">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center opacity-50">
+                        <i class="fas fa-utensils text-4xl text-gold mb-4"></i>
+                        <p class="text-xl font-serif text-ivory">No dishes found matching your search.</p>
+                        <p class="text-sm mt-2 font-light text-ivory/80">Try adjusting your filters or search terms.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="py-24 bg-ivory">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-up">
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-gold/20 rounded-full blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80" alt="Our Kitchen" class="rounded-2xl shadow-premium relative z-10 w-full object-cover aspect-[4/3]">
+                    <div class="absolute -bottom-8 -right-8 glass p-6 rounded-xl shadow-lg z-20 hidden md:block">
+                        <p class="font-serif text-2xl text-midnight font-bold">100%</p>
+                        <p class="text-sm font-bold text-gold uppercase tracking-widest">Homemade Charm</p>
+                    </div>
+                </div>
+                <div class="fade-up">
+                    <h2 class="text-sm font-bold tracking-widest text-gold uppercase mb-2">Our Story</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-midnight mb-6">A Kitchen Built On Passion</h3>
+                    <p class="text-charcoal/80 leading-relaxed mb-8 text-lg font-light">
+                        As You Wish is a women-owned culinary venture dedicated to serving food that feels personal, comforting, and memorable. Every recipe is prepared with care, quality ingredients, and attention to detail. From everyday meals to celebrations and party orders, the goal is simple: serve food exactly the way customers love it.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIT US -->
+    <section id="visit" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-sm font-bold tracking-widest text-gold uppercase mb-2">Find Us</h2>
+                <h3 class="text-4xl font-serif text-midnight">We'd Love To Welcome You</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 bg-ivory rounded-3xl p-8 lg:p-12 shadow-sm border border-black/5 fade-up">
+                
+                <!-- Info Column -->
+                <div class="lg:col-span-1 space-y-10">
+                    <div>
+                        <h4 class="text-lg font-serif text-midnight font-bold mb-3 flex items-center gap-2"><i class="fas fa-map-marker-alt text-gold"></i> Address</h4>
+                        <p class="text-charcoal/70 leading-relaxed">
+                            Chaura Basi, Vikram Vihar,<br>
+                            Choura Bustee, Shibpur,<br>
+                            Howrah, West Bengal 711102
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-serif text-midnight font-bold mb-3 flex items-center gap-2"><i class="fas fa-phone-alt text-gold"></i> Contact</h4>
+                        <p class="text-xl font-bold text-midnight">+91 99030 16024</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-serif text-midnight font-bold mb-3 flex items-center gap-2"><i class="fas fa-concierge-bell text-gold"></i> Services</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-4 py-1 bg-white border border-black/10 rounded-full text-sm font-medium">Dine-In</span>
+                            <span class="px-4 py-1 bg-white border border-black/10 rounded-full text-sm font-medium">Delivery</span>
+                            <span class="px-4 py-1 bg-white border border-black/10 rounded-full text-sm font-medium">Drive-Through</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 flex flex-col gap-4">
+                        <a href="tel:+919903016024" class="text-center px-6 py-3 bg-midnight text-ivory font-bold uppercase tracking-wider rounded-xl hover:bg-midnight/90 transition-colors">Call Now</a>
+                        <a href="https://maps.google.com/?q=As+You+Wish,+Chaura+Basi,+Vikram+Vihar,+Choura+Bustee,+Shibpur,+Howrah,+West+Bengal+711102&t=&z=16&ie=UTF8&iwloc=&output=embed" target="_blank" class="text-center px-6 py-3 border border-midnight text-midnight font-bold uppercase tracking-wider rounded-xl hover:bg-midnight/5 transition-colors">Get Directions</a>
+                    </div>
+                </div>
+
+                <!-- Map Column -->
+                <div class="lg:col-span-2 rounded-2xl overflow-hidden h-96 lg:h-auto shadow-inner relative group">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=As+You+Wish,+Chaura+Basi,+Vikram+Vihar,+Choura+Bustee,+Shibpur,+Howrah,+West+Bengal+711102&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ FOOTER -->
+    <footer class="bg-[#05081c] text-ivory pt-20 pb-10 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand & Instagram -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="text-2xl font-serif font-bold text-gold flex flex-col leading-none mb-6">
+                        <span>As You Wish</span>
+                        <span class="text-sm font-sans tracking-widest text-ivory/80 mt-1">আস ইউ উইশ</span>
+                    </div>
+                    <p class="text-sm text-ivory/60 leading-relaxed mb-6">
+                        A premium women-owned culinary venture dedicated to serving food that feels personal, comforting, and memorable.
+                    </p>
+                    <div class="flex gap-4">
+                        <!-- ✅ Instagram Link -->
+                        <a href="#" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold hover:bg-gold hover:text-midnight transition-colors" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold hover:bg-gold hover:text-midnight transition-colors" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- ✅ Quick Links -->
+                <div>
+                    <h4 class="text-lg font-serif font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-ivory/70">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-gold transition-colors">Explore Menu</a></li>
+                        <li><a href="#about" class="hover:text-gold transition-colors">Our Story</a></li>
+                        <li><a href="#visit" class="hover:text-gold transition-colors">Visit Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-serif font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-sm text-ivory/70">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                            <span>Chaura Basi, Vikram Vihar, Shibpur, Howrah 711102</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-gold"></i>
+                            <span>+91 99030 16024</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- ✅ Business Hours -->
+                <div>
+                    <h4 class="text-lg font-serif font-bold mb-6 text-white">Business Hours</h4>
+                    <ul class="space-y-3 text-sm text-ivory/70">
+                        <li class="flex justify-between border-b border-white/10 pb-2"><span>Mon - Sun</span> <span>11:00 AM - 10:30 PM</span></li>
+                        <li class="pt-2 text-gold italic">Open for Dine-in, Delivery & Drive-Through</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-ivory/50 tracking-wider uppercase">
+                <p>© 2026 As You Wish. All Rights Reserved.</p>
+                <p class="font-serif text-gold text-sm normal-case italic">Crafted With Care. Served With Love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✅ WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/919903016024" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] hover:scale-110 hover:shadow-[0_6px_20px_rgba(37,211,102,0.23)] transition-all z-50" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- INTERACTIVITY SCRIPTS -->
+    <script>
+        // --- 1. GENERAL SITE LOGIC (Navbar & Animations) ---
+        const navbar = document.getElementById('navbar');
+        let isScrolling = false;
+
+        window.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('glass-dark', 'shadow-lg');
+                        navbar.classList.remove('py-4');
+                        navbar.classList.add('py-3');
+                    } else {
+                        navbar.classList.remove('glass-dark', 'shadow-lg');
+                        navbar.classList.add('py-4');
+                        navbar.classList.remove('py-3');
+                    }
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        }, { passive: true });
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // --- 2. INTERACTIVE MENU ENGINE (FINE DINING TEXT-FOCUSED) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const rawMenuData = [
+                // STARTERS
+                { n: "Cutlet", p: 35, c: "Starters" }, { n: "Aalu Bonda", p: 25, c: "Starters" }, { n: "Kalmi Vada (2pcs)", p: 35, c: "Starters" },
+                { n: "Dal Vada", p: 25, c: "Starters" }, { n: "Cheese Ball", p: 35, c: "Starters", pop: true }, { n: "Cheese Corn Cutlet", p: 45, c: "Starters" },
+                { n: "Chola Bhatura", p: 150, c: "Starters" }, { n: "Matar Kulcha", p: 150, c: "Starters" }, { n: "Sabji Kachori (4pcs)", p: 75, c: "Starters" },
+                { n: "Ghugni Tikki (1pc)", p: 70, c: "Starters" }, { n: "Chola Tikki (1pc)", p: 85, c: "Starters" }, { n: "Stuffed Tikki", p: 85, c: "Starters" },
+                { n: "Khaman Dhokla", p: 25, c: "Starters" }, { n: "White Dhokla (2pcs)", p: 40, c: "Starters" }, { n: "Onion Masala Dhokla", p: 70, c: "Starters" },
+                { n: "Lauki Aalu Dum", p: 100, c: "Starters" }, { n: "Pav Bhaji", p: 250, c: "Starters", pop: true }, { n: "Litti Chokha (2pcs)", p: 100, c: "Starters", chef: true },
+                { n: "Italian Puchka (6pcs)", p: 125, c: "Starters" }, { n: "Patod (250gms)", p: 125, c: "Starters" }, { n: "Paneer Salsa With Toast", p: 170, c: "Starters" },
+                { n: "Dabeli", p: 85, c: "Starters" }, { n: "Vada Pav", p: 70, c: "Starters" }, { n: "Cheese Corn Bun", p: 85, c: "Starters" },
+                { n: "Burger", p: 150, c: "Starters" }, { n: "Tandoori Aalu (6pcs)", p: 200, c: "Starters" }, { n: "Paneer Tikka (4pcs)", p: 250, c: "Starters", chef: true },
+                { n: "Paneer Tikka Wrap", p: 150, c: "Starters" }, { n: "Veg Cheese Frankie", p: 135, c: "Starters", pop: true }, { n: "Hara Bhara Kebab (6pcs)", p: 250, c: "Starters" },
+                { n: "Sabudana Vada (2pcs)", p: 100, c: "Starters" },
+                
+                // VEGETABLES
+                { n: "Paneer Angara", p: 300, c: "Vegetables" }, { n: "Kadai Paneer", p: 300, c: "Vegetables" }, { n: "Paneer Butter Masala", p: 330, c: "Vegetables", pop: true },
+                { n: "Paneer Tikka Masala", p: 300, c: "Vegetables" }, { n: "Paneer Do Pyaza", p: 300, c: "Vegetables" }, { n: "Lal Paneer", p: 300, c: "Vegetables" },
+                { n: "Corn Paneer", p: 300, c: "Vegetables" }, { n: "Palak Paneer", p: 300, c: "Vegetables" }, { n: "Matar Paneer", p: 300, c: "Vegetables" },
+                { n: "Paneer Nawabi", p: 350, c: "Vegetables", chef: true }, { n: "Kaju Paneer", p: 400, c: "Vegetables", pop: true }, { n: "Kaju Corn Palak", p: 400, c: "Vegetables" },
+                { n: "Malai Kofta (4pcs)", p: 400, c: "Vegetables", chef: true }, { n: "Methi Matar Malai", p: 300, c: "Vegetables" }, { n: "Veg Exotica", p: 350, c: "Vegetables" },
+                { n: "Mix Veg.", p: 275, c: "Vegetables" }, { n: "Veg JhalFrezi", p: 275, c: "Vegetables" }, { n: "Aalu Dum", p: 250, c: "Vegetables" },
+                { n: "Aalu Lababdar", p: 350, c: "Vegetables" }, { n: "Jaipuri Aalu Pyaz", p: 350, c: "Vegetables" }, { n: "Stuffed Tomato (4pcs)", p: 300, c: "Vegetables" },
+                { n: "Dal Fry (Yellow)", p: 225, c: "Vegetables" }, { n: "Dal Makhni", p: 300, c: "Vegetables", pop: true }, { n: "Dal Bukhara", p: 350, c: "Vegetables" },
+                { n: "Sarson ka saag", p: 350, c: "Vegetables" }, { n: "Amritsari Chola", p: 250, c: "Vegetables" }, { n: "Rajma", p: 250, c: "Vegetables" },
+
+                // BREADS
+                { n: "Plain Kulcha", p: 70, c: "Breads" }, { n: "Masala Kulcha", p: 80, c: "Breads" }, { n: "Butter Naan", p: 70, c: "Breads", pop: true },
+                { n: "Missi Roti", p: 70, c: "Breads" }, { n: "Makki Ki Roti", p: 70, c: "Breads" }, { n: "Bati", p: 60, c: "Breads" },
+                { n: "Laccha Paratha", p: 70, c: "Breads" }, { n: "Sattu Paratha", p: 75, c: "Breads" }, { n: "Butter Roti-Phulka", p: 15, c: "Breads" },
+
+                // RICE
+                { n: "Jeera Rice", p: 200, c: "Rice" }, { n: "Mix Veg Pulao", p: 275, c: "Rice" }, { n: "Peas Pulao", p: 275, c: "Rice" },
+                { n: "Exotic Green Rice", p: 350, c: "Rice", chef: true }, { n: "Navratan Pulao", p: 300, c: "Rice" }, { n: "Biryani", p: 300, c: "Rice", pop: true },
+
+                // ITALIAN & MEXICAN
+                { n: "White Sauce Pasta", p: 300, c: "Italian & Mexican", pop: true }, { n: "Mix Sauce Pasta", p: 300, c: "Italian & Mexican" }, { n: "Exotic Pasta", p: 350, c: "Italian & Mexican" },
+                { n: "Spicy Red Sauce Pasta", p: 300, c: "Italian & Mexican" }, { n: "Baked Pasta", p: 400, c: "Italian & Mexican" }, { n: "Pizza", p: 200, c: "Italian & Mexican" },
+                { n: "Lasagna", p: 450, c: "Italian & Mexican", chef: true }, { n: "Aglio E Olio", p: 300, c: "Italian & Mexican" }, { n: "Mexican Baked Rice", p: 350, c: "Italian & Mexican" },
+                { n: "Enchilada", p: 350, c: "Italian & Mexican" }, { n: "Veg Au Gratin", p: 350, c: "Italian & Mexican" }, { n: "Quesadilla", p: 350, c: "Italian & Mexican" },
+
+                // CHINESE
+                { n: "Noodles", p: 250, c: "Chinese" }, { n: "Manchurian (6pcs)", p: 250, c: "Chinese" }, { n: "Chilly Potato", p: 250, c: "Chinese" },
+                { n: "Chilli Paneer", p: 275, c: "Chinese", pop: true }, { n: "Schezwan Rice", p: 250, c: "Chinese" }, { n: "Fried Momo (5pcs)", p: 120, c: "Chinese" },
+                { n: "Tandoori Momo (5pcs)", p: 250, c: "Chinese", chef: true }, { n: "Crispy Chilli Babycorn", p: 250, c: "Chinese" }, { n: "Burnt Garlic Fried Rice", p: 300, c: "Chinese", chef: true },
+
+                // DESSERT
+                { n: "Baked Rasgulla", p: 50, c: "Desserts", pop: true }, { n: "Rabri Shots", p: 100, c: "Desserts", chef: true }, { n: "Oreo Shots", p: 80, c: "Desserts" },
+                { n: "Milk Cake", p: 900, c: "Desserts", unit: "/kg" }, { n: "Chocolate Walnut Pudding", p: 750, c: "Desserts" }, { n: "Fruit & Nut Cake", p: 600, c: "Desserts" },
+                { n: "Pudding Cup", p: 100, c: "Desserts" }, { n: "Gajar Halwa", p: 900, c: "Desserts", unit: "/kg" }, { n: "Dal Halwa", p: 1000, c: "Desserts", unit: "/kg" },
+
+                // TRAIN SPECIALS
+                { n: "Lahsun Chutney (250gms)", p: 150, c: "Train Specials" }, { n: "Pyaaz ka Achar (250gms)", p: 150, c: "Train Specials" }, 
+                { n: "Keri Sangri (250gms)", p: 300, c: "Train Specials", chef: true }, { n: "Dry Aalu", p: 225, c: "Train Specials" }, { n: "Papad Churi (250gms)", p: 200, c: "Train Specials" }
+            ];
+
+            const descriptors = {
+                "Starters": ["Crispy and golden-fried to perfection.", "A delightful blend of spices and herbs.", "Perfectly portioned for a savory beginning.", "Handcrafted with premium authentic ingredients."],
+                "Vegetables": ["Simmered in a rich, aromatic gravy.", "A comforting blend of farm-fresh produce.", "Infused with traditional spices and slow-cooked.", "A rich and creamy delicacy balanced with robust flavors."],
+                "Breads": ["Freshly baked in our traditional tandoor.", "Brushed with pure desi ghee for an authentic touch.", "Soft, fluffy, and the perfect accompaniment to our curries."],
+                "Rice": ["Long-grain basmati rice, perfectly fluffed.", "Tempered with aromatic whole spices.", "A fragrant and hearty staple prepared with precision."],
+                "Italian & Mexican": ["Baked with premium molten cheese.", "Tossed in a handcrafted signature sauce.", "A comforting fusion of bold and savory flavors.", "Prepared with fresh herbs and imported seasonings."],
+                "Chinese": ["Wok-tossed over high heat for an authentic smoky finish.", "Glazed in our signature sweet and spicy house sauce.", "Crispy, savory, and packed with umami flavor."],
+                "Desserts": ["A decadent finale to your meal.", "Rich, sweet, and meticulously handcrafted.", "A melt-in-your-mouth experience of pure luxury."],
+                "Train Specials": ["A nostalgic, travel-friendly classic.", "Prepared specially to retain freshness and flavor on the go.", "A dry, spiced delicacy reminiscent of classic train journeys."]
+            };
+
+            const categoryIcons = {
+                "Starters": "fa-seedling",
+                "Vegetables": "fa-leaf",
+                "Breads": "fa-bread-slice",
+                "Rice": "fa-bowl-rice",
+                "Italian & Mexican": "fa-pepper-hot",
+                "Chinese": "fa-fire",
+                "Desserts": "fa-ice-cream",
+                "Train Specials": "fa-train"
+            };
+
+            const categories = ["Starters", "Vegetables", "Breads", "Rice", "Italian & Mexican", "Chinese", "Desserts", "Train Specials"];
+
+            const menuData = rawMenuData.map((item, index) => {
+                const descOptions = descriptors[item.c] || ["A delicious house specialty."];
+                return {
+                    id: index,
+                    name: item.n,
+                    price: item.p,
+                    unit: item.unit || "",
+                    category: item.c,
+                    desc: descOptions[index % descOptions.length],
+                    type: "veg",
+                    popular: item.pop || false,
+                    chefRec: item.chef || false
+                };
+            });
+
+            const navEl = document.getElementById('categoryNav');
+            const containerEl = document.getElementById('menuContainer');
+            const searchEl = document.getElementById('searchInput');
+            const btnVeg = document.getElementById('filter-veg');
+            const noticeEl = document.getElementById('noticeArea');
+            const emptyEl = document.getElementById('emptyState');
+
+            let currentFilter = 'all';
+            let searchQuery = '';
+            let activeCategory = 'Starters';
+
+            function updateFilterUI() {
+                if(btnVeg) btnVeg.classList.toggle('active', currentFilter === 'veg');
+                if(btnNonVeg) btnNonVeg.classList.toggle('active', currentFilter === 'nonveg');
+                
+                if (currentFilter === 'nonveg' && noticeEl) {
+                    noticeEl.innerHTML = '<i class="fas fa-leaf text-green-400 mr-2"></i> <strong>Note:</strong> As You Wish is a 100% vegetarian homestyle kitchen. We do not serve any non-vegetarian dishes.';
+                    noticeEl.classList.remove('hidden');
+                } else if (noticeEl) {
+                    noticeEl.classList.add('hidden');
+                }
+            }
+
+            function renderNav() {
+                if(!navEl) return;
+                let html = '';
+                categories.forEach(cat => {
+                    const isActive = activeCategory === cat && !searchQuery;
+                    const activeClasses = isActive ? 'bg-gold text-midnight font-bold' : 'text-ivory/60 hover:text-ivory hover:bg-white/5 font-medium';
+                    html += `<button onclick="switchCategory('${cat}')" class="text-left px-4 py-3 rounded-xl transition-all duration-300 w-full whitespace-nowrap snap-start ${activeClasses}">${cat}</button>`;
+                });
+                navEl.innerHTML = html;
+            }
+
+            function renderMenuItems() {
+                if(!containerEl || !emptyEl) return;
+                containerEl.innerHTML = '';
+                let hasItems = false;
+
+                const catsToRender = searchQuery ? categories : [activeCategory];
+
+                catsToRender.forEach((cat, index) => {
+                    let itemsInCat = menuData.filter(item => item.category === cat);
+                    
+                    if (searchQuery) {
+                        itemsInCat = itemsInCat.filter(item => 
+                            item.name.toLowerCase().includes(searchQuery) || 
+                            item.desc.toLowerCase().includes(searchQuery)
+                        );
+                    }
+
+                    if (currentFilter === 'veg') itemsInCat = itemsInCat.filter(i => i.type === 'veg');
+                    if (currentFilter === 'nonveg') itemsInCat = itemsInCat.filter(i => i.type === 'nonveg');
+
+                    if (itemsInCat.length > 0) {
+                        hasItems = true;
+                        const catSection = document.createElement('div');
+                        catSection.className = `animate-reveal ${index !== 0 ? 'mt-16 pt-12 border-t border-gold/10' : ''}`;
+                        
+                        const catIconClass = categoryIcons[cat] || "fa-utensils";
+
+                        let catHTML = `
+                            <div class="flex items-center gap-4 mb-10">
+                                <i class="fas ${catIconClass} text-2xl text-gold opacity-80"></i>
+                                <h2 class="text-3xl font-serif font-bold text-ivory tracking-wide">${cat}</h2>
+                                <div class="h-px flex-grow bg-gradient-to-r from-gold/40 to-transparent ml-4"></div>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-10">
+                        `;
+
+                        itemsInCat.forEach((item, idx) => {
+                            let badges = '';
+                            if (item.chefRec) badges += `<span class="px-2 py-0.5 rounded border border-gold/40 text-gold text-[0.55rem] uppercase tracking-widest font-bold ml-3"><i class="fas fa-star mr-1"></i>Chef's Choice</span>`;
+                            else if (item.popular) badges += `<span class="px-2 py-0.5 rounded border border-blue-400/30 text-blue-300 text-[0.55rem] uppercase tracking-widest font-bold ml-3"><i class="fas fa-fire mr-1"></i>Popular</span>`;
+
+                            catHTML += `
+                                <div class="menu-item-row group">
+                                    <div class="flex justify-between items-end mb-1.5 gap-4">
+                                        <div class="flex items-center flex-wrap gap-y-1">
+                                            <div class="w-2.5 h-2.5 rounded-sm border border-green-500 flex items-center justify-center mr-2 flex-shrink-0" title="Vegetarian">
+                                                <div class="w-1 h-1 rounded-full bg-green-500"></div>
+                                            </div>
+                                            <h4 class="text-xl font-serif font-bold text-ivory group-hover:text-gold transition-colors">${item.name}</h4>
+                                            ${badges}
+                                        </div>
+                                        <div class="flex-grow dotted-leader mx-2 hidden sm:block opacity-30 group-hover:opacity-70 transition-opacity"></div>
+                                        <div class="text-gold font-bold tracking-wider text-lg flex-shrink-0 whitespace-nowrap">₹${item.price}<span class="text-xs text-gold/60 normal-case ml-1">${item.unit}</span></div>
+                                    </div>
+                                    <p class="text-sm text-ivory/50 font-light pl-6 leading-relaxed">${item.desc}</p>
+                                </div>
+                            `;
+                        });
+
+                        catHTML += `</div>`;
+                        catSection.innerHTML = catHTML;
+                        containerEl.appendChild(catSection);
+                    }
+                });
+
+                emptyEl.classList.toggle('hidden', hasItems);
+                containerEl.classList.toggle('hidden', !hasItems);
+            }
+
+            window.switchCategory = function(cat) {
+                activeCategory = cat;
+                searchEl.value = ''; 
+                searchQuery = '';
+                renderNav();
+                renderMenuItems();
+                
+                const menuTop = document.getElementById('menu').offsetTop - 50;
+                window.scrollTo({ top: menuTop, behavior: 'smooth' });
+            }
+
+            if(searchEl) {
+                searchEl.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.toLowerCase();
+                    renderNav();
+                    renderMenuItems();
+                });
+            }
+            if(btnVeg) {
+                btnVeg.addEventListener('click', () => {
+                    currentFilter = currentFilter === 'veg' ? 'all' : 'veg';
+                    updateFilterUI();
+                    renderMenuItems();
+                });
+            }
+           
+            renderNav();
+            renderMenuItems();
+        });
+    </script>
+</body>
+</html>
